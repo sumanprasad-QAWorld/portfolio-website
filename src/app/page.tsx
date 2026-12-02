@@ -116,8 +116,8 @@ export default function HomePage() {
         {/* 1. Intro section */}
         <section className="hero hero--statement" data-enter="true" aria-labelledby="hero-h">
           <div className="wrap">
-            <div className="hero-text hero__in">
-              <div>
+            <div className="hero-text hero__in grid hero-layout">
+              <div className="span-7">
                 <p className="hero-notice">
                   14+ years in Data Engineering, API, AWS, and GenAI Testing
                 </p>
@@ -132,6 +132,15 @@ export default function HomePage() {
                     View experience
                   </a>
                 </div>
+              </div>
+              <div className="span-4 start-9 hero-portrait-frame">
+                <img
+                  className="hero-portrait-img"
+                  src="/IMG_20261203_010526.jpg"
+                  alt="Suman Prasad"
+                  width={1192}
+                  height={1744}
+                />
               </div>
             </div>
           </div>

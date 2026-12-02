@@ -1,5 +1,81 @@
 @import "tailwindcss" prefix(tw);
 
+/* Lavender & Ivory theme refinements */
+header.nav {
+  background: #EDE5F3;
+  border-bottom-color: color-mix(in oklab, #35243F 14%, transparent);
+}
+
+@media (max-width: 1023px) {
+  .nav.is-open .nav__links,
+  .nav.is-open .nav__actions {
+    background: #EDE5F3;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+.nav__logo,
+.rows__name,
+.ic-cell__name {
+  color: #35243F;
+}
+
+body,
+p,
+li,
+.hero__lead,
+.section-head p,
+.card > p,
+.rows > li > p {
+  color: #45404A;
+}
+
+.hero-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #35243F;
+  background: #EDE5F3;
+  border: 1px solid color-mix(in oklab, #9B83B8 42%, transparent);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.hero-notice::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #E9B7A9;
+  border: 1px solid #9B83B8;
+  flex: none;
+}
+
+.btn--primary:hover {
+  background: #9B83B8;
+  color: #FFFFFF;
+}
+
+.btn--secondary {
+  background: #F8F5FA;
+  color: #35243F;
+  border-color: #9B83B8;
+}
+
+.btn--secondary:hover {
+  background: #EDE5F3;
+  border-color: #35243F;
+}
+
+.nav__link:hover,
+.link:hover,
+.footer ul a:hover {
+  color: #9B83B8;
+}
+
 /* Natural, compact section sizing with zero forced screen voids or overlaps */
 main > :is(section, .section):not(.hero, .section--hero),
 footer.closing {
@@ -31,9 +107,31 @@ main > .hero--statement {
 
 .hero--statement .hero__in {
   min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+}
+
+.hero-layout {
+  align-items: center;
+  row-gap: var(--s-6);
+}
+
+.hero-portrait-frame {
+  aspect-ratio: 4 / 5;
+  max-width: 360px;
+  width: 100%;
+  justify-self: end;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: #EDE5F3;
+  border: 2px solid #E9B7A9;
+  box-shadow: 0 12px 30px color-mix(in oklab, #35243F 10%, transparent);
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 22%;
 }
 
 .statement .mo-wh__text {
@@ -65,6 +163,11 @@ main > :is(section, .section) .section-head {
   gap: 24px;
 }
 
+.card {
+  background: #FFFFFF;
+  border-color: color-mix(in oklab, #9B83B8 26%, transparent);
+}
+
 .card .rows > li {
   padding-block: 10px;
 }
@@ -76,8 +179,8 @@ main > :is(section, .section) .section-head {
 
 .dg-panel {
   border-radius: var(--r-lg);
-  border: 1px solid var(--line);
-  background: var(--p-bg);
+  border: 1px solid color-mix(in oklab, #9B83B8 32%, transparent);
+  background: #F8F5FA;
   padding: var(--s-4);
   height: 380px;
 }
@@ -88,13 +191,22 @@ main > :is(section, .section) .section-head {
 
 .mosaic-panel {
   border-radius: var(--r-lg);
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 1px solid color-mix(in oklab, #9B83B8 28%, transparent);
+  background: #EDE5F3;
   padding: var(--s-4);
   display: flex;
   flex-direction: column;
   gap: var(--s-3);
   align-self: start;
+}
+
+.mosaic-panel .ic-grid--mosaic {
+  background: color-mix(in oklab, #9B83B8 24%, transparent);
+  border-color: color-mix(in oklab, #9B83B8 24%, transparent);
+}
+
+.mosaic-panel .ic-grid--mosaic > .ic-cell {
+  background: #F8F5FA;
 }
 
 .mosaic-panel .ic-cell {
@@ -116,14 +228,14 @@ main > :is(section, .section) .section-head {
   line-height: 1.3;
   padding: 5px 10px;
   border-radius: var(--r-sm);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  background: transparent;
+  border: 1px solid color-mix(in oklab, #9B83B8 36%, transparent);
+  color: #35243F;
+  background: color-mix(in oklab, #E9B7A9 22%, #F8F5FA);
 }
 
 .closing__cta {
   padding-bottom: clamp(24px, 3vw, 36px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid color-mix(in oklab, #9B83B8 30%, transparent);
 }
 
 .closing__links a {
@@ -131,12 +243,19 @@ main > :is(section, .section) .section-head {
 }
 
 @media (max-width: 1023px) {
+  .hero-portrait-frame {
+    justify-self: start;
+    max-width: 300px;
+  }
   .dg-panel {
     height: 340px;
   }
 }
 
 @media (max-width: 639px) {
+  .hero-portrait-frame {
+    max-width: 260px;
+  }
   #experience .card {
     padding: 18px;
   }

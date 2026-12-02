@@ -7,7 +7,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#e8e8e3",
+  themeColor: "#F8F5FA",
 };
 
 export const metadata: Metadata = {
@@ -26,10 +26,12 @@ export const metadata: Metadata = {
 };
 
 const PALETTE_STYLE = `:root {
-  --p-bg: #e8e8e3; --p-surface: #dcdcd6; --p-ink: #181715; --p-muted: #5c5b56;
-  --p-accent: #bfb21a; --p-accent-ink: #181715; --p-action: #181715; --p-action-ink: #e8e8e3;
-  --p-inv-bg: #181715; --p-inv-surface: #242321; --p-inv-ink: #e8e8e3; --p-inv-muted: #91908d;
-  --p-inv-accent: #bfb21a; --p-inv-accent-ink: #181715; --p-inv-action: #bfb21a; --p-inv-action-ink: #181715;
+  --p-bg: #F8F5FA; --p-surface: #EDE5F3; --p-ink: #35243F; --p-muted: #5E5668;
+  --p-body: #45404A;
+  --p-accent: #9B83B8; --p-accent-2: #E9B7A9; --p-accent-ink: #35243F;
+  --p-action: #35243F; --p-action-ink: #F8F5FA;
+  --p-inv-bg: #35243F; --p-inv-surface: #453052; --p-inv-ink: #F8F5FA; --p-inv-muted: #CBBED7;
+  --p-inv-accent: #E9B7A9; --p-inv-accent-ink: #35243F; --p-inv-action: #9B83B8; --p-inv-action-ink: #F8F5FA;
   --font-display: "Zilla Slab", Georgia, serif;
   --font-text: "Rethink Sans", system-ui, sans-serif;
   --display-weight: 400;
