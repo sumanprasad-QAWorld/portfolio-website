@@ -116,8 +116,8 @@ export default function HomePage() {
         {/* 1. Intro section */}
         <section className="hero hero--statement" data-enter="true" aria-labelledby="hero-h">
           <div className="wrap">
-            <div className="hero-text hero__in grid hero-layout">
-              <div className="span-7">
+            <div className="hero-split-wrap">
+              <div className="hero-copy-col">
                 <p className="hero-notice">
                   14+ years in Data Engineering, API, AWS, and GenAI Testing
                 </p>
@@ -133,7 +133,7 @@ export default function HomePage() {
                   </a>
                 </div>
               </div>
-              <div className="span-4 start-9 hero-portrait-frame">
+              <div className="hero-portrait-frame">
                 <img
                   className="hero-portrait-img"
                   src="/IMG_20261203_010526.jpg"
@@ -164,7 +164,7 @@ export default function HomePage() {
               {PROFILE.aboutStatementAfter}
             </p>
 
-            <div className="grid tw:mt-8">
+            <div className="grid grid--top tw:mt-8">
               <div className="span-6 stack-4">
                 {PROFILE.aboutDetails.map((line) => (
                   <p key={line}>{line}</p>
@@ -349,7 +349,7 @@ export default function HomePage() {
               <p>Key initiatives documented across recent QA leadership and data engineering roles.</p>
             </div>
 
-            <div className="grid">
+            <div className="grid grid--top">
               <div className="span-6 stack-4">
                 <ul className="rows">
                   {PROFILE.featuredWork.map((work) => (
@@ -399,7 +399,7 @@ export default function HomePage() {
               <p>Core capabilities across QA governance, AI testing, ETL pipelines, and AWS.</p>
             </div>
 
-            <div className="grid">
+            <div className="grid grid--top">
               <div className="span-6">
                 <ul className="rows">
                   {PROFILE.skillGroups.map((group) => (

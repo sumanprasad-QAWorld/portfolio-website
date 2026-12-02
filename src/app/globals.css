@@ -113,9 +113,9 @@ main > .hero.hero--statement > .wrap {
 
 .hero-split-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 27vw, 340px);
   align-items: center;
-  gap: clamp(32px, 4.5vw, 56px);
+  gap: clamp(20px, 2.5vw, 32px);
 }
 
 .hero-copy-col {
@@ -123,16 +123,17 @@ main > .hero.hero--statement > .wrap {
 }
 
 .hero--statement .hero-copy-col h1 {
-  max-width: 22ch;
+  max-width: none;
+  font-size: clamp(36px, 3.8vw, 56px);
 }
 
 .hero--statement .hero-copy-col .hero__lead {
-  max-width: 54ch;
+  max-width: none;
 }
 
 .hero-portrait-frame {
   aspect-ratio: 4 / 5;
-  width: clamp(260px, 28vw, 370px);
+  width: 100%;
   border-radius: var(--r-lg);
   overflow: hidden;
   background: #EDE5F3;
@@ -168,6 +169,22 @@ main > .hero.hero--statement > .wrap {
   max-width: 48ch;
   margin-top: var(--s-2);
   margin-bottom: var(--s-5);
+  color: #35243F;
+}
+
+.statement .mo-wh__text strong {
+  color: #35243F;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #9B83B8;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.t-label.muted,
+.rows__value,
+.footer__col h3 {
+  color: #4E4658;
 }
 
 main h3 {

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 const PALETTE_STYLE = `:root {
-  --p-bg: #F8F5FA; --p-surface: #EDE5F3; --p-ink: #35243F; --p-muted: #5E5668;
+  --p-bg: #F8F5FA; --p-surface: #EDE5F3; --p-ink: #35243F; --p-muted: #4E4658;
   --p-body: #45404A;
   --p-accent: #9B83B8; --p-accent-2: #E9B7A9; --p-accent-ink: #35243F;
   --p-action: #35243F; --p-action-ink: #F8F5FA;
