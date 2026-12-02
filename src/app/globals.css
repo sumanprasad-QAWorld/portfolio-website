@@ -42,6 +42,7 @@ li,
   border: 1px solid color-mix(in oklab, #9B83B8 42%, transparent);
   border-radius: 999px;
   padding: 6px 14px;
+  margin-bottom: var(--s-4);
 }
 
 .hero-notice::before {
@@ -98,27 +99,40 @@ footer[id] {
   scroll-margin-top: var(--nav);
 }
 
-main > .hero--statement {
+main > .hero.hero--statement {
   height: auto;
   min-height: 0;
   padding-top: calc(var(--nav) + clamp(36px, 5vw, 64px));
   padding-bottom: clamp(48px, 6vw, 72px);
 }
 
-.hero--statement .hero__in {
-  min-height: 0;
+main > .hero.hero--statement > .wrap {
+  height: auto;
+  display: block;
 }
 
-.hero-layout {
+.hero-split-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  row-gap: var(--s-6);
+  gap: clamp(32px, 4.5vw, 56px);
+}
+
+.hero-copy-col {
+  min-width: 0;
+}
+
+.hero--statement .hero-copy-col h1 {
+  max-width: 22ch;
+}
+
+.hero--statement .hero-copy-col .hero__lead {
+  max-width: 54ch;
 }
 
 .hero-portrait-frame {
   aspect-ratio: 4 / 5;
-  max-width: 360px;
-  width: 100%;
-  justify-self: end;
+  width: clamp(260px, 28vw, 370px);
   border-radius: var(--r-lg);
   overflow: hidden;
   background: #EDE5F3;
@@ -131,7 +145,18 @@ main > .hero--statement {
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: 50% 20%;
+}
+
+@media (max-width: 900px) {
+  .hero-split-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .hero-portrait-frame {
+    justify-self: start;
+    width: min(100%, 280px);
+  }
 }
 
 .statement .mo-wh__text {
@@ -243,19 +268,12 @@ main > :is(section, .section) .section-head {
 }
 
 @media (max-width: 1023px) {
-  .hero-portrait-frame {
-    justify-self: start;
-    max-width: 300px;
-  }
   .dg-panel {
     height: 340px;
   }
 }
 
 @media (max-width: 639px) {
-  .hero-portrait-frame {
-    max-width: 260px;
-  }
   #experience .card {
     padding: 18px;
   }
