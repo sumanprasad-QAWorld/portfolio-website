@@ -33,7 +33,6 @@ const QUANTIPHI_ICONS = [
   { id: "aws", name: "AWS" },
   { id: "snowflake", name: "Snowflake" },
   { id: "airflow", name: "Airflow" },
-  { id: "postgres", name: "PostgreSQL" },
   { id: "jira", name: "Jira" },
 ];
 
@@ -258,9 +257,9 @@ export default function HomePage() {
                 <div
                   className="span-4 start-9 mosaic-panel"
                   role="img"
-                  aria-label="Tools used at Quantiphi including OpenAI, Cursor AI, Playwright, Postman, AWS, Snowflake, Airflow, PostgreSQL, and Jira"
+                  aria-label="Tools used at Quantiphi including OpenAI, Cursor AI, Playwright, Postman, AWS, Snowflake, Airflow, and Jira"
                 >
-                  <div className="ic-grid ic-grid--mosaic ic-grid--cols-3">
+                  <div className="ic-grid ic-grid--mosaic ic-grid--cols-2">
                     {QUANTIPHI_ICONS.map((ic) => (
                       <div className="ic-cell" key={ic.id}>
                         <img
