@@ -63,7 +63,7 @@ export default function HomePage() {
 
   return (
     <>
-      <header className="nav nav--centre">
+      <header className="nav">
         <div className="wrap nav__bar">
           <a className="skip-link" href="#top">
             Skip to content
@@ -113,8 +113,8 @@ export default function HomePage() {
       </header>
 
       <main id="top">
-        {/* 1. Intro section */}
-        <section className="hero hero--statement" data-enter="true" aria-labelledby="hero-h">
+        {/* 1. Home / Hero */}
+        <section className="hero hero-theme" data-enter="true" aria-labelledby="hero-h">
           <div className="wrap">
             <div className="hero-split-wrap">
               <div className="hero-copy-col">
@@ -123,7 +123,7 @@ export default function HomePage() {
                 </p>
                 <h1 id="hero-h">{PROFILE.heroHeading}</h1>
                 <p className="hero__lead">{PROFILE.heroLead}</p>
-                <div className="btn-row">
+                <div className="hero-actions-bar">
                   <a className="btn btn--primary" href={emailHref}>
                     Email Suman
                     <ArrowSvg />
@@ -131,6 +131,40 @@ export default function HomePage() {
                   <a className="btn btn--secondary" href="#experience">
                     View experience
                   </a>
+                  <div className="hero-socials" aria-label="Social links">
+                    <a
+                      className="social-icon-link"
+                      href={PROFILE.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn profile"
+                    >
+                      <img
+                        className="ic ic-20"
+                        data-icon="linkedin"
+                        src="/assets/icons/linkedin.svg"
+                        alt=""
+                        width={20}
+                        height={20}
+                      />
+                    </a>
+                    <a
+                      className="social-icon-link"
+                      href={PROFILE.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub profile"
+                    >
+                      <img
+                        className="ic ic-20"
+                        data-icon="github"
+                        src="/assets/icons/github.svg"
+                        alt=""
+                        width={20}
+                        height={20}
+                      />
+                    </a>
+                  </div>
                 </div>
               </div>
               <div className="hero-portrait-frame">
@@ -146,9 +180,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. About me + dealt word-highlight moment */}
+        {/* 2. About Me */}
         <section
-          className="section ground-surface statement"
+          className="section about-theme statement"
           id="about"
           data-moment="word-highlight"
           aria-labelledby="about-h"
@@ -164,13 +198,16 @@ export default function HomePage() {
               {PROFILE.aboutStatementAfter}
             </p>
 
-            <div className="grid grid--top tw:mt-8">
+            <div className="grid grid--top tw:mt-6">
               <div className="span-6 stack-4">
                 {PROFILE.aboutDetails.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
+              </div>
+
+              <div className="span-6 start-7 stack-4">
                 <div>
-                  <p className="t-label muted tw:mb-2">Education and languages</p>
+                  <h3 className="tw:mb-2">Education and languages</h3>
                   <p>
                     {PROFILE.education.degree}, {PROFILE.education.institution}
                   </p>
@@ -178,21 +215,8 @@ export default function HomePage() {
                     {PROFILE.languages.map((lang) => `${lang.name} (${lang.level})`).join(" · ")}
                   </p>
                 </div>
-              </div>
-
-              <div className="span-6 start-7 stack-4">
                 <div>
-                  <h3 className="tw:mb-2">Certifications</h3>
-                  <ul className="rows">
-                    {PROFILE.certifications.map((cert) => (
-                      <li key={cert}>
-                        <span className="rows__name">{cert}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <p className="t-label muted tw:mb-2">Industry domains</p>
+                  <h3 className="tw:mb-2">Industry domains</h3>
                   <ul className="pill-list">
                     {PROFILE.domains.map((domain) => (
                       <li className="pill-item" key={domain}>
@@ -206,8 +230,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. Work experience */}
-        <section className="section" id="experience" aria-labelledby="experience-h">
+        {/* 3. Work Experience */}
+        <section className="section experience-theme" id="experience" aria-labelledby="experience-h">
           <div className="wrap">
             <div className="section-head">
               <h2 id="experience-h">Work experience</h2>
@@ -341,8 +365,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. Featured work + still diagram */}
-        <section className="section ground-surface" id="work" aria-labelledby="work-h">
+        {/* 4. Projects / Featured Work */}
+        <section className="section projects-theme" id="work" aria-labelledby="work-h">
           <div className="wrap">
             <div className="section-head">
               <h2 id="work-h">Featured work</h2>
@@ -391,8 +415,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. Skills */}
-        <section className="section" id="skills" aria-labelledby="skills-h">
+        {/* 5. Skills & Technologies */}
+        <section className="section skills-theme" id="skills" aria-labelledby="skills-h">
           <div className="wrap">
             <div className="section-head">
               <h2 id="skills-h">Quality Engineering skills and tools</h2>
@@ -435,10 +459,34 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* 6. Certifications */}
+        <section
+          className="section certifications-theme"
+          id="certifications"
+          aria-labelledby="certifications-h"
+        >
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="certifications-h">Certifications</h2>
+              <p>Verified Agile, Scrum, AWS Cloud, and Generative AI Testing credentials.</p>
+            </div>
+
+            <div className="cert-card">
+              <ul className="rows">
+                {PROFILE.certifications.map((cert) => (
+                  <li key={cert}>
+                    <span className="rows__name">{cert}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
       </main>
 
-      {/* 6. Contact, LinkedIn & GitHub */}
-      <footer className="footer closing ground-surface" id="contact" aria-labelledby="close-h">
+      {/* 7. Contact */}
+      <footer className="footer closing contact-theme" id="contact" aria-labelledby="close-h">
         <div className="wrap">
           <div className="closing__cta">
             <div className="section-head--split">
@@ -449,10 +497,49 @@ export default function HomePage() {
                   AI-enabled Testing.
                 </p>
               </div>
-              <a className="btn btn--primary" href={emailHref}>
-                Email Suman
-                <ArrowSvg />
-              </a>
+              <div className="contact-actions-bar">
+                <a className="btn btn--primary" href={emailHref}>
+                  Email Suman
+                  <ArrowSvg />
+                </a>
+                <a className="btn btn--secondary" href="#experience">
+                  View experience
+                </a>
+                <div className="contact-socials" aria-label="Social links">
+                  <a
+                    className="social-icon-link"
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn profile"
+                  >
+                    <img
+                      className="ic ic-20"
+                      data-icon="linkedin"
+                      src="/assets/icons/linkedin.svg"
+                      alt=""
+                      width={20}
+                      height={20}
+                    />
+                  </a>
+                  <a
+                    className="social-icon-link"
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile"
+                  >
+                    <img
+                      className="ic ic-20"
+                      data-icon="github"
+                      src="/assets/icons/github.svg"
+                      alt=""
+                      width={20}
+                      height={20}
+                    />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -517,6 +604,7 @@ export default function HomePage() {
               </span>
               <div className="socials">
                 <a
+                  className="social-icon-link"
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -532,6 +620,7 @@ export default function HomePage() {
                   />
                 </a>
                 <a
+                  className="social-icon-link"
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
