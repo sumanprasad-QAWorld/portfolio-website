@@ -133,14 +133,6 @@ export default function HomePage() {
                   </a>
                 </div>
               </div>
-              <dl className="hero__facts">
-                {PROFILE.heroFacts.map((fact) => (
-                  <div key={fact.label}>
-                    <dt>{fact.label}</dt>
-                    <dd>{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </div>
         </section>
