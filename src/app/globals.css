@@ -1,28 +1,20 @@
 @import "tailwindcss" prefix(tw);
 
-/* Allow every section to grow naturally with its content so text never overlaps on laptop or mobile viewports */
+/* Natural, compact section sizing with zero forced screen voids or overlaps */
 main > :is(section, .section):not(.hero, .section--hero),
 footer.closing {
   height: auto;
   min-height: 0;
-  padding-block: clamp(64px, 6.5vw, 96px);
+  padding-block: clamp(48px, 5vw, 72px);
 }
 
 main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container),
-main > :is(section, .section).g2 > :is(.wrap, .container),
 footer.closing > .wrap {
   display: flex;
   flex-direction: column;
   height: auto;
   grid-template-rows: none;
-}
-
-main > :is(section, .section).g2 > .wrap {
-  gap: clamp(32px, 4vw, 56px);
-}
-
-footer.closing > .wrap {
-  gap: clamp(28px, 3.5vw, 48px);
+  gap: clamp(20px, 2.5vw, 32px);
 }
 
 main > [id],
@@ -32,15 +24,17 @@ footer[id] {
 
 main > .hero--statement {
   height: auto;
-  min-height: 100svh;
+  min-height: min(100svh, 760px);
+  padding-top: calc(var(--nav) + clamp(32px, 5vh, 56px));
+  padding-bottom: clamp(32px, 4vh, 48px);
 }
 
 .hero--statement .hero__in {
-  min-height: calc(100svh - var(--nav) - var(--hgap) - var(--hpadb));
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--s-7);
+  gap: clamp(32px, 5vh, 56px);
 }
 
 .statement .mo-wh__text {
@@ -51,7 +45,7 @@ main > .hero--statement {
   letter-spacing: -0.015em;
   max-width: 48ch;
   margin-top: var(--s-2);
-  margin-bottom: var(--s-6);
+  margin-bottom: var(--s-5);
 }
 
 main h3 {
@@ -63,11 +57,17 @@ main h3 {
 }
 
 main > :is(section, .section) .section-head {
-  margin-bottom: clamp(24px, 3vw, 40px);
+  margin-bottom: clamp(20px, 2.5vw, 32px);
+}
+
+.exp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .card .rows > li {
-  padding-block: 12px;
+  padding-block: 10px;
 }
 
 .card .rows > li:last-child {
@@ -80,7 +80,7 @@ main > :is(section, .section) .section-head {
   border: 1px solid var(--line);
   background: var(--p-bg);
   padding: var(--s-4);
-  height: 400px;
+  height: 380px;
 }
 
 .dg-panel .dg {
@@ -123,7 +123,7 @@ main > :is(section, .section) .section-head {
 }
 
 .closing__cta {
-  padding-bottom: clamp(28px, 3.5vw, 44px);
+  padding-bottom: clamp(24px, 3vw, 36px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -132,9 +132,6 @@ main > :is(section, .section) .section-head {
 }
 
 @media (max-width: 1023px) {
-  .hero--statement .hero__in {
-    min-height: auto;
-  }
   .dg-panel {
     height: 340px;
   }

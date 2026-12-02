@@ -205,14 +205,15 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. Work experience (2 screens via .g2) */}
-        <section className="section g2" id="experience" aria-labelledby="experience-h">
+        {/* 3. Work experience */}
+        <section className="section" id="experience" aria-labelledby="experience-h">
           <div className="wrap">
-            <div className="group">
-              <div className="section-head">
-                <h2 id="experience-h">Work experience</h2>
-                <p>Enterprise Quality Engineering leadership across three organizations in Mumbai.</p>
-              </div>
+            <div className="section-head">
+              <h2 id="experience-h">Work experience</h2>
+              <p>Enterprise Quality Engineering leadership across three organizations in Mumbai.</p>
+            </div>
+
+            <div className="exp-stack">
               <div className="grid">
                 <article className="card span-8 m-nolift">
                   <p className="t-label muted tw:mb-1">
@@ -276,10 +277,8 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div className="group">
-              <div className="grid">
+              <div className="grid grid--top">
                 <article className="card span-6 m-nolift">
                   <p className="t-label muted tw:mb-1">
                     {cognizant.period} ({cognizant.duration}) · {cognizant.location}
@@ -326,6 +325,15 @@ export default function HomePage() {
                       <p>Oracle database testing, Cognos and BI Testing, and Taleo systems.</p>
                     </li>
                   </ul>
+                  <div className="tw:mt-4">
+                    <ul className="pill-list">
+                      {wipro.technologies.map((tech) => (
+                        <li className="pill-item" key={tech}>
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </article>
               </div>
             </div>
