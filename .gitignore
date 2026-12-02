@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.taste-skill
+shots
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.env*
+LinkedIn-Profile.pdf
+*.pdf
