@@ -431,18 +431,20 @@ export default function HomePage() {
       {/* 6. Contact, LinkedIn & GitHub */}
       <footer className="footer closing ground-surface" id="contact" aria-labelledby="close-h">
         <div className="wrap">
-          <div className="closing__cta close--type">
-            <div className="section-head">
-              <h2 id="close-h">Contact Suman Prasad</h2>
-              <p>
-                {PROFILE.location} · Open to leadership opportunities in Quality Engineering and
-                AI-enabled Testing.
-              </p>
+          <div className="closing__cta">
+            <div className="section-head--split">
+              <div>
+                <h2 id="close-h">Contact Suman Prasad</h2>
+                <p className="t-lead">
+                  {PROFILE.location} · Open to leadership opportunities in Quality Engineering and
+                  AI-enabled Testing.
+                </p>
+              </div>
+              <a className="btn btn--primary" href={emailHref}>
+                Email Suman
+                <ArrowSvg />
+              </a>
             </div>
-            <a className="btn btn--primary btn--xl btn--wide" href={emailHref}>
-              Email Suman
-              <ArrowSvg />
-            </a>
           </div>
 
           <div className="closing__links">
