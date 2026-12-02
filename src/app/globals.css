@@ -89,14 +89,14 @@ header.nav .nav__actions {
 
 /* Natural, balanced section spacing */
 main > :is(section, .section):not(.hero, .section--hero),
-footer.closing {
+footer.closing.contact-theme {
   height: auto;
   min-height: 0;
   padding-block: clamp(52px, 5vw, 76px);
 }
 
 main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container),
-footer.closing > .wrap {
+footer.closing.contact-theme > .wrap {
   display: flex;
   flex-direction: column;
   height: auto;
@@ -490,11 +490,22 @@ footer.contact-theme .btn--primary:hover {
   color: #29263B;
 }
 
+footer.contact-theme .section-head--split {
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+}
+
+footer.contact-theme .section-head--split > div {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
 footer.contact-theme .contact-actions-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
+  flex: 0 0 auto;
   gap: 12px;
 }
 
@@ -580,6 +591,7 @@ footer.contact-theme .social-icon-link:hover {
   }
   .hero-actions-bar,
   footer.contact-theme .contact-actions-bar {
+    flex: 1 1 100%;
     justify-content: flex-start;
   }
 }
